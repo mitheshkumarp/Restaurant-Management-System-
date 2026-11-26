@@ -1,0 +1,6 @@
+{
+  "java.project.referencedLibraries": [
+    "sqlite-jdbc-3.54.1.0.jar"
+  ],
+  "java.debug.settings.onBuildFailureProceed": true
+}

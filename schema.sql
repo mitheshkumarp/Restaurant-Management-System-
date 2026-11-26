@@ -1,0 +1,43 @@
+CREATE TABLE IF NOT EXISTS categories (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  name TEXT NOT NULL UNIQUE
+);
+CREATE TABLE IF NOT EXISTS menu_items (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  category_id INTEGER NOT NULL REFERENCES categories(id) ON DELETE CASCADE,
+  name TEXT NOT NULL,
+  price REAL NOT NULL CHECK (price >= 0),
+  prep_seconds INTEGER NOT NULL DEFAULT 5
+);
+CREATE TABLE IF NOT EXISTS orders (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  table_no INTEGER NOT NULL,
+  status TEXT NOT NULL DEFAULT 'PLACED'
+    CHECK (status IN ('PLACED','PREPARING','READY','SERVED','PAID','CANCELLED')),
+  chef INTEGER,
+  created_at TEXT DEFAULT CURRENT_TIMESTAMP,
+  updated_at TEXT DEFAULT CURRENT_TIMESTAMP
+);
+CREATE TABLE IF NOT EXISTS order_items (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  order_id INTEGER NOT NULL REFERENCES orders(id) ON DELETE CASCADE,
+  item_id INTEGER NOT NULL REFERENCES menu_items(id),
+  qty INTEGER NOT NULL CHECK (qty > 0),
+  unit_price REAL NOT NULL
+);
+CREATE TABLE IF NOT EXISTS bills (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  order_id INTEGER NOT NULL UNIQUE REFERENCES orders(id),
+  subtotal REAL NOT NULL,
+  tax REAL NOT NULL,
+  total REAL NOT NULL,
+  payment_method TEXT DEFAULT 'CASH',
+  tip REAL DEFAULT 0,
+  fee REAL DEFAULT 0,
+  paid_at TEXT DEFAULT CURRENT_TIMESTAMP
+);
+INSERT OR IGNORE INTO categories(id,name) VALUES (1,'Starters'),(2,'Mains'),(3,'Drinks');
+INSERT OR IGNORE INTO menu_items(id,category_id,name,price,prep_seconds) VALUES
+ (1,1,'Garlic Bread',5,6),(2,1,'Tomato Soup',6,8),
+ (3,2,'Margherita Pizza',12,15),(4,2,'Beef Burger',14,14),(5,2,'Pasta Alfredo',13,12),
+ (6,3,'Lemonade',4,3),(7,3,'Coffee',3.5,4);
