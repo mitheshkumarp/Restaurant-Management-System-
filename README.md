@@ -73,4 +73,4 @@ The two optional arguments are the **number of chefs** and a **speed multiplier*
 
 ## 👨‍💻 Author
 
-**Mithesh Kumar P**, Thiagarajar College of Engineering
+**Mithesh Kumar P**, 2nd Year Student, Thiagarajar College of Engineering
